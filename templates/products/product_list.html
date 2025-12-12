@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<h1>Product Catalog</h1>
+
+<div class="grid">
+  {% for p in products %}
+    <div class="card">
+      <img class="thumb" src="{% static p.image %}" alt="{{ p.name }}">
+      <h3>{{ p.name }}</h3>
+      <p class="price">${{ p.price }}</p>
+      <p>{{ p.description|truncatechars:90 }}</p>
+      <a class="btn" href="{% url 'product_detail' p.id %}">View Details</a>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

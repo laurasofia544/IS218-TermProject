@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Feedback Report (Admin Only)</h1>
+
+{% for fb in all_feedback %}
+  <div class="review">
+    <div><b>{{ fb.product.name }}</b> — {{ fb.rating }}/5 • <small>{{ fb.created_at }}</small></div>
+    <div>{{ fb.comment }}</div>
+  </div>
+{% empty %}
+  <p>No feedback submitted yet.</p>
+{% endfor %}
+
+{% endblock %}

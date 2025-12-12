@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="detail">
+  <img class="hero" src="{% static product.image %}" alt="{{ product.name }}">
+  <div>
+    <h1>{{ product.name }}</h1>
+    <p class="price">${{ product.price }}</p>
+    <p>{{ product.description }}</p>
+
+    {% if user.is_staff %}
+      <div class="admin-actions">
+        <a class="btn" href="{% url 'product_update' product.id %}">Edit</a>
+        <form method="post" action="{% url 'product_delete' product.id %}" style="display:inline;">
+          {% csrf_token %}
+          <button class="btn danger" type="submit">Delete</button>
+        </form>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<hr>
+
+<h2>Leave Feedback</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn" type="submit">Submit</button>
+</form>
+
+<hr>
+
+<h2>Reviews (Blog Style)</h2>
+{% for fb in feedback_list %}
+  <div class="review">
+    <div><b>{{ fb.rating }}/5</b> • <small>{{ fb.created_at }}</small></div>
+    <div>{{ fb.comment }}</div>
+  </div>
+{% empty %}
+  <p>No feedback yet.</p>
+{% endfor %}
+{% endblock %}

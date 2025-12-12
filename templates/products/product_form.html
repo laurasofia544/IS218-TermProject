@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% if mode == "Delete" %}
+  <h1>Delete: {{ product.name }}</h1>
+  <p>Are you sure?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn danger" type="submit">Yes, delete</button>
+    <a class="btn" href="{% url 'product_list' %}">Cancel</a>
+  </form>
+{% else %}
+  <h1>{{ mode }} Product</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Save</button>
+  </form>
+{% endif %}
+
+{% endblock %}
